@@ -27,14 +27,14 @@ export default function Step4Component({
       await postPublicForm(reduxForm); 
       onNext();
     } catch (err: any) {
-      if (err?.response?.data?.errors?.length) {
-        const apiErrors = err.response.data.errors;
-        // Grab first error, or join them if multiple
-        const messages = apiErrors.map((e: any) => `${e.path}: ${e.msg}`).join(", ");
-        setError(messages);
-      } else {
-        setError("Something went wrong. Please try again.");
-      }
+      // if (err?.response?.data?.errors?.length) {
+      //   const apiErrors = err.response.data.errors;
+      //   // Grab first error, or join them if multiple
+      //   const messages = apiErrors.map((e: any) => `${e.path}: ${e.msg}`).join(", ");
+      //   setError(messages);
+      // } else {
+      //   setError("Something went wrong. Please try again.");
+      // }
     } finally {
       setLoading(false);
     }

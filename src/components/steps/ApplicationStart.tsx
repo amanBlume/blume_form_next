@@ -13,7 +13,7 @@ export default function Step1Contact({onNext,onBack,}: {onNext: () => void;onBac
         <span>With network of 500+ providers to super charge for independent private practice</span>
       </div>
       <div className="flex flex-1 flex-col items-center gap-5">
-        <Button  onClick={() => onNext()} className="bg-coral-600 h-15 w-30 text-2xl rounded-4xl">Start<ArrowUpRight className="h-14 w-14" /></Button>
+        <Button  onClick={() => onNext()} className="bg-coral-600 h-15 w-30 text-2xl rounded-4xl text-white">Start<ArrowUpRight className="h-14 w-14" /></Button>
       </div>
     </div>
   );
