@@ -97,10 +97,16 @@ export default function Step1Contact({onNext,onBack,}: {onNext: () => void;onBac
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(npiNumber , yearsExperience , credentials);
+    // console.log(npiNumber , yearsExperience , credentials);
     // Simple validation
     if (!npiNumberState || !yearsExperienceState || !credentialsState) {
       setError("Please fill in all required fields.");
+      return;
+    }
+    const phoneRegex= /\D/g
+    const val = npiNumberState.replace(phoneRegex ,"")
+    if(val.length<10  || val.length>10){
+      setError("Please enter a valid Npi number.");
       return;
     }
     dispatch(updateCreds(credentialsState));
